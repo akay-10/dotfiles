@@ -113,11 +113,11 @@ bindkey "$terminfo[kcbt]" reverse-menu-complete
 bindkey -M menuselect '^M' .accept-line
 
 # Install atuin
-. "$HOME/.atuin/bin/env"
-eval "$(atuin init zsh)"
+[[ -f "$HOME/.atuin/bin/env" ]] && source "$HOME/.atuin/bin/env"
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
 
 # Install zoxide
-eval "$(zoxide init zsh)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 # Use nvim as the default editor everywhere
 export EDITOR="nvim"
@@ -130,4 +130,7 @@ export PATH="$PATH:/home/akayhomie/go/bin"
 export PATH=/home/akayhomie/.opencode/bin:$PATH
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init - zsh)"
+fi
+export PATH="$HOME/.local/bin:$PATH"
