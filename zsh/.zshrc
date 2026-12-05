@@ -134,9 +134,6 @@ if command -v pyenv >/dev/null 2>&1; then
   eval "$(pyenv init - zsh)"
 fi
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/akayhomie/.lmstudio/bin"
-# End of LM Studio CLI section
 
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -144,3 +141,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export ANDROID_HOME="$HOME/Android/Sdk"
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/akayhomie/.local/bin:$PATH"

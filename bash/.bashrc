@@ -29,7 +29,8 @@ unset rc
 [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
 command -v atuin >/dev/null 2>&1 && eval "$(atuin init bash)"
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/akayhomie/.lmstudio/bin"
-# End of LM Studio CLI section
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/akayhomie/.local/bin:$PATH"
